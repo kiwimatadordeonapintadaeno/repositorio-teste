@@ -189,13 +189,13 @@
 		},
 		{
 			"eventType": "comment",
-			"text": "ANIMACOES - o personagem muda de estado conforme o movimento."
+			"text": "ANIMACOES - eventos de transicao do comportamento Platform."
 		},
 		{
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "is-jumping",
+					"id": "on-jump",
 					"objectClass": "Player",
 					"behaviorType": "Platform",
 					"sid": 710000000000321
@@ -219,16 +219,10 @@
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "is-moving",
+					"id": "on-moved",
 					"objectClass": "Player",
 					"behaviorType": "Platform",
 					"sid": 710000000000324
-				},
-				{
-					"id": "is-on-floor",
-					"objectClass": "Player",
-					"behaviorType": "Platform",
-					"sid": 710000000000325
 				}
 			],
 			"actions": [
@@ -239,27 +233,20 @@
 						"animation": "\"Andando\"",
 						"from": "beginning"
 					},
-					"sid": 710000000000326
+					"sid": 710000000000325
 				}
 			],
-			"sid": 710000000000327,
+			"sid": 710000000000326,
 			"children": []
 		},
 		{
 			"eventType": "block",
 			"conditions": [
 				{
-					"id": "is-on-floor",
+					"id": "on-stopped",
 					"objectClass": "Player",
 					"behaviorType": "Platform",
-					"sid": 710000000000328
-				},
-				{
-					"id": "is-moving",
-					"objectClass": "Player",
-					"behaviorType": "Platform",
-					"sid": 710000000000329,
-					"isInverted": true
+					"sid": 710000000000327
 				}
 			],
 			"actions": [
@@ -270,10 +257,34 @@
 						"animation": "\"Parado\"",
 						"from": "beginning"
 					},
+					"sid": 710000000000328
+				}
+			],
+			"sid": 710000000000329,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "on-landed",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
 					"sid": 710000000000330
 				}
 			],
-			"sid": 710000000000331,
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "Player",
+					"parameters": {
+						"animation": "\"Parado\"",
+						"from": "beginning"
+					},
+					"sid": 710000000000331
+				}
+			],
+			"sid": 710000000000332,
 			"children": []
 		},
 		{
@@ -289,17 +300,17 @@
 					"parameters": {
 						"object": "Moeda"
 					},
-					"sid": 710000000000332
+					"sid": 710000000000333
 				}
 			],
 			"actions": [
 				{
 					"id": "destroy",
 					"objectClass": "Moeda",
-					"sid": 710000000000333
+					"sid": 710000000000334
 				}
 			],
-			"sid": 710000000000334,
+			"sid": 710000000000335,
 			"children": []
 		},
 		{
@@ -311,7 +322,7 @@
 					"parameters": {
 						"object": "Chegada"
 					},
-					"sid": 710000000000335
+					"sid": 710000000000336
 				}
 			],
 			"actions": [
@@ -322,10 +333,10 @@
 						"animation": "\"Vitoria\"",
 						"from": "beginning"
 					},
-					"sid": 710000000000336
+					"sid": 710000000000337
 				}
 			],
-			"sid": 710000000000337,
+			"sid": 710000000000338,
 			"children": []
 		}
 	],
