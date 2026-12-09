@@ -1,7 +1,7 @@
 {
 	"projectFormatVersion": 1,
 	"savedWithRelease": 40702,
-	"name": "o",
+	"name": "Quadradinho - Plataforma",
 	"runtime": "c3",
 	"useWorker": "auto",
 	"bundleAddons": false,
@@ -12,12 +12,44 @@
 			"name": "Sprite",
 			"author": "Scirra",
 			"bundled": false
+		},
+		{
+			"type": "plugin",
+			"id": "Keyboard",
+			"name": "Keyboard",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "Platform",
+			"name": "Platform",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "scrollto",
+			"name": "Scroll to",
+			"author": "Scirra",
+			"bundled": false
+		},
+		{
+			"type": "behavior",
+			"id": "solid",
+			"name": "Solid",
+			"author": "Scirra",
+			"bundled": false
 		}
 	],
 	"uniqueId": "u35opg9ty8f",
 	"objectTypes": {
 		"items": [
-			"teste"
+			"Player",
+			"Bloco",
+			"Moeda",
+			"Chegada",
+			"Keyboard"
 		],
 		"subfolders": []
 	},
@@ -81,7 +113,7 @@
 				{
 					"name": "icon-32.png",
 					"type": "image/png",
-					"sid": 960647698251421,
+					"sid": 960647698251685,
 					"icon-info": {
 						"purpose": "app-icon"
 					}
@@ -138,11 +170,10 @@
 		]
 	},
 	"flowcharts": {
-		"items": [],
-		"subfolders": []
+		"items": []
 	},
 	"properties": {
-		"description": "",
+		"description": "Jogo de plataforma simples feito com sprites quadrados e comportamentos nativos do Construct 3.",
 		"version": "1.0.0.0",
 		"author": "",
 		"authorEmail": "",
@@ -196,5 +227,5 @@
 	},
 	"viewportWidth": 854,
 	"viewportHeight": 480,
-	"firstLayout": null
+	"firstLayout": "Layout 1"
 }

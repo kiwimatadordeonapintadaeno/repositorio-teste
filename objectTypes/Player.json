@@ -1,0 +1,140 @@
+{
+	"name": "Player",
+	"plugin-id": "Sprite",
+	"isGlobal": false,
+	"editorNewInstanceIsReplica": true,
+	"sid": 710000000000001,
+	"instanceVariables": [],
+	"behaviorTypes": [
+		{
+			"behaviorId": "Platform",
+			"name": "Platform",
+			"sid": 710000000000021
+		},
+		{
+			"behaviorId": "scrollto",
+			"name": "ScrollTo",
+			"sid": 710000000000022
+		}
+	],
+	"effectTypes": [],
+	"animations": {
+		"items": [
+			{
+				"name": "Parado",
+				"sid": 710000000000011,
+				"speed": 0,
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"frames": [
+					{
+						"width": 32,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 710001,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				]
+			},
+			{
+				"name": "Andando",
+				"sid": 710000000000012,
+				"speed": 7,
+				"isLooping": true,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"frames": [
+					{
+						"width": 32,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 710002,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					},
+					{
+						"width": 32,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 710003,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				]
+			},
+			{
+				"name": "Pulando",
+				"sid": 710000000000013,
+				"speed": 0,
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"frames": [
+					{
+						"width": 32,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 710004,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				]
+			},
+			{
+				"name": "Vitoria",
+				"sid": 710000000000014,
+				"speed": 0,
+				"isLooping": false,
+				"isPingPong": false,
+				"repeatCount": 1,
+				"repeatTo": 0,
+				"frames": [
+					{
+						"width": 32,
+						"height": 32,
+						"originX": 0.5,
+						"originY": 0.5,
+						"originalSource": "",
+						"exportFormat": "lossless",
+						"exportQuality": 0.8,
+						"fileType": "image/png",
+						"imageSpriteId": 710005,
+						"useCollisionPoly": true,
+						"duration": 1,
+						"tag": ""
+					}
+				]
+			}
+		],
+		"subfolders": []
+	}
+}

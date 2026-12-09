@@ -1,5 +1,333 @@
 {
 	"name": "Event sheet 1",
-	"events": [],
+	"events": [
+		{
+			"eventType": "comment",
+			"text": "CONTROLES - setas ou A/D para andar; espaco, W ou seta para cima para pular."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 37
+					},
+					"sid": 710000000000300
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "left"
+					},
+					"sid": 710000000000301
+				}
+			],
+			"sid": 710000000000302,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 65
+					},
+					"sid": 710000000000303
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "left"
+					},
+					"sid": 710000000000304
+				}
+			],
+			"sid": 710000000000305,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 39
+					},
+					"sid": 710000000000306
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "right"
+					},
+					"sid": 710000000000307
+				}
+			],
+			"sid": 710000000000308,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 68
+					},
+					"sid": 710000000000309
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "right"
+					},
+					"sid": 710000000000310
+				}
+			],
+			"sid": 710000000000311,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 32
+					},
+					"sid": 710000000000312
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "jump"
+					},
+					"sid": 710000000000313
+				}
+			],
+			"sid": 710000000000314,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 38
+					},
+					"sid": 710000000000315
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "jump"
+					},
+					"sid": 710000000000316
+				}
+			],
+			"sid": 710000000000317,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "key-is-down",
+					"objectClass": "Keyboard",
+					"parameters": {
+						"key": 87
+					},
+					"sid": 710000000000318
+				}
+			],
+			"actions": [
+				{
+					"id": "simulate-control",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"parameters": {
+						"control": "jump"
+					},
+					"sid": 710000000000319
+				}
+			],
+			"sid": 710000000000320,
+			"children": []
+		},
+		{
+			"eventType": "comment",
+			"text": "ANIMACOES - o personagem muda de estado conforme o movimento."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-jumping",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"sid": 710000000000321
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "Player",
+					"parameters": {
+						"animation": "\"Pulando\"",
+						"from": "beginning"
+					},
+					"sid": 710000000000322
+				}
+			],
+			"sid": 710000000000323,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-moving",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"sid": 710000000000324
+				},
+				{
+					"id": "is-on-floor",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"sid": 710000000000325
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "Player",
+					"parameters": {
+						"animation": "\"Andando\"",
+						"from": "beginning"
+					},
+					"sid": 710000000000326
+				}
+			],
+			"sid": 710000000000327,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-on-floor",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"sid": 710000000000328
+				},
+				{
+					"id": "is-moving",
+					"objectClass": "Player",
+					"behaviorType": "Platform",
+					"sid": 710000000000329,
+					"isInverted": true
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "Player",
+					"parameters": {
+						"animation": "\"Parado\"",
+						"from": "beginning"
+					},
+					"sid": 710000000000330
+				}
+			],
+			"sid": 710000000000331,
+			"children": []
+		},
+		{
+			"eventType": "comment",
+			"text": "OBJETIVOS - encoste nas moedas para coleta-las e alcance o bloco vermelho para vencer."
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Player",
+					"parameters": {
+						"object": "Moeda"
+					},
+					"sid": 710000000000332
+				}
+			],
+			"actions": [
+				{
+					"id": "destroy",
+					"objectClass": "Moeda",
+					"sid": 710000000000333
+				}
+			],
+			"sid": 710000000000334,
+			"children": []
+		},
+		{
+			"eventType": "block",
+			"conditions": [
+				{
+					"id": "is-overlapping-another-object",
+					"objectClass": "Player",
+					"parameters": {
+						"object": "Chegada"
+					},
+					"sid": 710000000000335
+				}
+			],
+			"actions": [
+				{
+					"id": "set-animation",
+					"objectClass": "Player",
+					"parameters": {
+						"animation": "\"Vitoria\"",
+						"from": "beginning"
+					},
+					"sid": 710000000000336
+				}
+			],
+			"sid": 710000000000337,
+			"children": []
+		}
+	],
 	"sid": 496972444865881
 }
