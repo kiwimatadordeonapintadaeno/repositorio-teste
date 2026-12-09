@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quadradinho — Plataforma</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#eaf2ff;font:16px system-ui;display:grid;place-items:center;min-height:100vh}
+main{width:min(960px,96vw)}header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 12px}
+h1{font-size:clamp(20px,3vw,30px);margin:0}.hint{opacity:.75;font-size:14px}
+canvas{display:block;width:100%;aspect-ratio:16/9;background:#9bdcff;border:3px solid #eaf2ff;border-radius:12px;box-shadow:0 16px 50px #0008}
+footer{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;color:#c7d7ef;font-size:14px}
+kbd{background:#25344d;border:1px solid #60718d;border-radius:5px;padding:2px 7px}
+</style>
+</head>
+<body><main>
+<header><h1>QUADRADINHO</h1><div class="hint">Um mini jogo de plataforma</div></header>
+<canvas id="game" width="960" height="540" aria-label="Jogo de plataforma"></canvas>
+<footer><span><kbd>A</kbd> <kbd>D</kbd> ou <kbd>←</kbd> <kbd>→</kbd> mover · <kbd>Espaço</kbd> pular</span><span>Pegue as moedas e alcance a bandeira!</span></footer>
+</main>
+<script>
+(()=> {
+const c=document.getElementById('game'),ctx=c.getContext('2d'),W=960,H=540;
+const keys={};let camera=0,coins=0,won=false,frame=0;
+const world=3000;
+const player={x:70,y:390,w:34,h:42,vx:0,vy:0,onGround:false,face:1,state:'parado'};
+const platforms=[
+{x:0,y:470,w:520,h:70},{x:600,y:430,w:210,h:30},{x:890,y:385,w:190,h:30},
+{x:1160,y:450,w:270,h:90},{x:1510,y:405,w:190,h:30},{x:1780,y:350,w:220,h:30},
+{x:2090,y:430,w:260,h:110},{x:2440,y:380,w:200,h:30},{x:2700,y:470,w:300,h:70}
+];
+const pickups=[{x:300,y:420,taken:false},{x:690,y:380,taken:false},{x:980,y:335,taken:false},{x:1280,y:400,taken:false},{x:1580,y:355,taken:false},{x:1860,y:300,taken:false},{x:2200,y:380,taken:false},{x:2510,y:330,taken:false}];
+const goal={x:2860,y:390};
+onkeydown=e=>{keys[e.code]=true;if(['Space','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(e.code==='KeyR'&&won)reset()};
+onkeyup=e=>keys[e.code]=false;
+function reset(){player.x=70;player.y=390;player.vx=player.vy=0;coins=0;won=false;pickups.forEach(p=>p.taken=false)}
+function rect(x,y,w,h,color){ctx.fillStyle=color;ctx.fillRect(Math.round(x-camera),Math.round(y),w,h)}
+function update(){
+ if(won)return;
+ frame++;
+ const left=keys.ArrowLeft||keys.KeyA,right=keys.ArrowRight||keys.KeyD,jump=keys.Space||keys.ArrowUp||keys.KeyW;
+ if(left){player.vx-=.72;player.face=-1}if(right){player.vx+=.72;player.face=1}
+ player.vx*=player.onGround?.78:.91;player.vx=Math.max(-5.2,Math.min(5.2,player.vx));
+ if(jump&&player.onGround){player.vy=-12.8;player.onGround=false}
+ player.vy=Math.min(player.vy+.58,15);
+ const oldY=player.y;player.x+=player.vx;player.x=Math.max(0,Math.min(world-player.w,player.x));player.y+=player.vy;player.onGround=false;
+ for(const p of platforms){if(player.x+player.w>p.x&&player.x<p.x+p.w&&oldY+player.h<=p.y+5&&player.y+player.h>=p.y&&player.vy>=0){player.y=p.y-player.h;player.vy=0;player.onGround=true}}
+ if(player.y>H+150){player.x=70;player.y=390;player.vx=player.vy=0}
+ player.state=!player.onGround?'pulando':Math.abs(player.vx)>.6?'andando':'parado';
+ for(const p of pickups){if(!p.taken&&Math.abs((player.x+17)-p.x)<27&&Math.abs((player.y+18)-p.y)<30){p.taken=true;coins++}}
+ if(player.x+player.w>goal.x&&player.y+player.h>goal.y-80)won=true;
+ camera=Math.max(0,Math.min(world-W,player.x-W*.36));
+}
+function draw(){
+ ctx.clearRect(0,0,W,H);
+ const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#8bd8ff');sky.addColorStop(1,'#e3f7ff');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ // clouds
+ for(let i=0;i<8;i++){let x=((i*390-camera*.25)%(W+180)+W+180)%(W+180)-80;ctx.fillStyle='#ffffffaa';ctx.beginPath();ctx.arc(x,90+(i%3)*55,23,0,7);ctx.arc(x+25,82+(i%3)*55,30,0,7);ctx.arc(x+55,94+(i%3)*55,21,0,7);ctx.fill()}
+ // distant hills
+ ctx.fillStyle='#8acb9c';for(let i=0;i<7;i++){let x=i*230-camera*.45;ctx.beginPath();ctx.arc(x,490,150,Math.PI,0);ctx.fill()}
+ for(const p of platforms){rect(p.x,p.y,p.w,p.h,'#287a4a');rect(p.x,p.y,p.w,8,'#55c96c')}
+ // coins
+ for(const p of pickups)if(!p.taken){ctx.fillStyle='#ffd43b';ctx.beginPath();ctx.ellipse(p.x-camera,p.y,9,13,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff1a6';ctx.lineWidth=3;ctx.stroke()}
+ // finish flag
+ rect(goal.x,goal.y,7,80,'#38465b');ctx.fillStyle='#ff5d68';ctx.beginPath();ctx.moveTo(goal.x-camera+7,goal.y);ctx.lineTo(goal.x-camera+58,goal.y+15);ctx.lineTo(goal.x-camera+7,goal.y+30);ctx.fill();
+ // character animation poses using square blocks
+ let bob=player.state==='andando'?Math.sin(frame*.35)*3:player.state==='parado'?Math.sin(frame*.08)*1.5:0;
+ let px=player.x-camera,py=player.y+bob;
+ rect(player.x,player.y+player.h-7,player.w,7,'#26364c');
+ ctx.save();ctx.translate(px+player.w/2,py+player.h/2);ctx.scale(player.face,1);
+ ctx.fillStyle=player.state==='pulando'?'#ff9f43':'#526bff';ctx.fillRect(-16,-18,32,32);
+ ctx.fillStyle='#fff';ctx.fillRect(3,-10,6,6);ctx.fillStyle='#17243a';ctx.fillRect(5,-8,3,3);
+ ctx.fillStyle='#26364c';
+ if(player.state==='andando'){let leg=Math.sin(frame*.4)*5;ctx.fillRect(-11,12+leg,8,10);ctx.fillRect(4,12-leg,8,10)}
+ else if(player.state==='pulando'){ctx.fillRect(-13,12,9,6);ctx.fillRect(5,12,9,6)}
+ else{ctx.fillRect(-11,12,9,10);ctx.fillRect(3,12,9,10)}
+ ctx.restore();
+ // HUD
+ ctx.fillStyle='#13243b';ctx.fillRect(18,16,190,44);ctx.fillStyle='#fff';ctx.font='bold 20px system-ui';ctx.fillText('MOEDAS: '+coins+' / '+pickups.length,30,45);
+ ctx.fillStyle='#13243bcc';ctx.fillRect(W-205,16,187,44);ctx.fillStyle='#fff';ctx.font='15px system-ui';ctx.fillText('Estado: '+player.state, W-192,44);
+ if(won){ctx.fillStyle='#10213ddd';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='bold 48px system-ui';ctx.fillText('VOCÊ CONSEGUIU!',W/2,H/2-15);ctx.font='22px system-ui';ctx.fillText('Moedas: '+coins+'  ·  Aperte R para jogar novamente',W/2,H/2+30);ctx.textAlign='left'}
+}
+function loop(){update();draw();requestAnimationFrame(loop)}loop();
+})();
+</script></body></html>
